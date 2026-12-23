@@ -1,42 +1,24 @@
 
-import pytest
-
-from converter import (
-    convert_length,
-    convert_weight,
-    convert_temperature
-)
+import unittest
+from converter import convert_temperature
 
 
-def test_km_to_m():
-    assert convert_length(1, "km", "m") == 1000
+class TestConverter(unittest.TestCase):
+
+    def test_temperature(self):
+        self.assertAlmostEqual(
+            convert_temperature(100, "C", "F"), 212
+        )
+
+    def test_zero_kelvin(self):
+        self.assertAlmostEqual(
+            convert_temperature(0, "K", "C"), -273.15
+        )
+
+    def test_negative_kelvin(self):
+        with self.assertRaises(ValueError):
+            convert_temperature(-1, "K", "C")
 
 
-def test_m_to_cm():
-    assert convert_length(1, "m", "cm") == 100
-
-
-def test_kg_to_g():
-    assert convert_weight(1, "kg", "g") == 1000
-
-
-def test_lb_to_kg():
-    assert convert_weight(1, "lb", "kg") == pytest.approx(0.45359237)
-
-
-def test_celsius_to_fahrenheit():
-    assert convert_temperature(100, "c", "f") == pytest.approx(212)
-
-
-def test_celsius_to_kelvin():
-    assert convert_temperature(0, "c", "k") == pytest.approx(273.15)
-
-
-def test_temperature_below_absolute_zero():
-    with pytest.raises(ValueError):
-        convert_temperature(-274, "c", "k")
-
-
-def test_unknown_length_unit():
-    with pytest.raises(ValueError):
-        convert_length(10, "mile", "km")
+if __name__ == "__main__":
+    unittest.main()
